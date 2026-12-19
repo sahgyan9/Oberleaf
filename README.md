@@ -18,8 +18,13 @@
 </p>
 
 <p align="center">
-  <b>Windows 10/11 installer:</b> <a href="https://friendly-learning-srmap.vercel.app/oberleaf">friendly-learning-srmap.vercel.app/oberleaf</a>
+  <b>Windows 10/11 installer:</b> <a href="https://github.com/sahgyan9/Oberleaf/releases/latest">GitHub Releases</a>
+  &nbsp;·&nbsp; <a href="https://friendly-learning-srmap.vercel.app/oberleaf">Download page</a>
   &nbsp;·&nbsp; <a href="LICENSE">MIT License</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/oberleaf-hero.png" width="100%" alt="Oberleaf split-view LaTeX editor with live KaTeX math preview and one-click error fix" />
 </p>
 
 > Oberleaf is an independent open-source project. It is not affiliated with, endorsed by or connected to Overleaf or Digital Science.
@@ -28,14 +33,14 @@
 
 ## Why Oberleaf?
 
-Cloud LaTeX editors run every compile on their servers, so free plans have to ration them. On Overleaf's free plan that shows up as a compile limit ("You've reached the compile limit on your current plan") and as a time limit per compile, which long bibliographies, high-resolution figures or heavy TikZ/PGFPlots can exceed. Both are a reasonable way to pay for shared servers. They are also a bad surprise the night before a deadline.
+Cloud LaTeX editors run every compile on their servers, so free plans have to ration them. On Overleaf's free plan that shows up as a **10-second compile timeout** (paid plans allow 240 seconds) and compile limits that long bibliographies, high-resolution figures or heavy TikZ/PGFPlots can hit. Both are a reasonable way to pay for shared servers. They are also a bad surprise the night before a deadline.
 
 Your laptop already has a CPU that can compile LaTeX. Oberleaf uses it:
 
 - **No compile quota.** Compiles run on your machine, so there is no count to run out of. A recompile while writing takes about 1.3 to 1.8 seconds for the bundled templates on a 2021 laptop CPU; a build from an empty cache takes 2 to 3 seconds. See [Measured performance](#measured-performance).
 - **Your time limit, not ours.** A compile is stopped after 10 minutes by default so a stuck TeX process cannot hang the app. Set `OVERLEAF_COPY_COMPILE_TIMEOUT_MS` to change it, or to `0` to disable the limit.
 - **Live equation preview.** KaTeX renders the formula under your cursor as you type, a few milliseconds of work per keystroke.
-- **Errors you can act on.** 52 common TeX mistakes are explained in plain English, and 27 of them have a one-click fix. See [Features](#features).
+- **Errors you can act on.** Tested against **56 common TeX and BibTeX mistakes on MiKTeX** (**29** with a one-click fix) and **52 on TeX Live** (**27** with a one-click fix). See [Features](#features).
 - **Works offline.** Writing and compiling need no internet connection once the TeX packages a document uses are installed.
 - **Documents stay on disk.** Unpublished results and work under NDA are never uploaded. The network is used only for the things listed under [Network & Privacy](#network-and-privacy).
 
@@ -80,7 +85,7 @@ Your numbers will differ with CPU, TeX distribution, antivirus scanning and docu
   - **Word count:** the status bar counts the words of the open file, leaving out commands, comments, math and the preamble.
   - **File upload:** drag and drop `.png`, `.jpg`, `.jpeg`, `.svg`, `.webp`, `.pdf`, `.bib`, `.tex`, `.sty`, `.cls` and `.txt` files into the file tree.
 - **Auto-save:** edits are saved 800 ms after you stop typing, and any pending save is flushed before each compile.
-- **Error explanations:** 52 common LaTeX and BibTeX mistakes, drawn from Overleaf's error guide and l2tabu, are explained in plain English. 27 of them come with a one-click fix you can preview first: a typo correction such as `\textbff` to `\textbf`, the missing package, an escaped `&`, a matching `\end{...}`, or a unit for `width=0.5`. Each one is a test case compiled with real TeX, with logs recorded on both MiKTeX and TeX Live; [docs/ERROR_COVERAGE.md](docs/ERROR_COVERAGE.md) lists them. Errors outside that list show the raw TeX message with a generic hint.
+- **Error explanations:** common LaTeX and BibTeX mistakes, drawn from Overleaf's error guide and l2tabu, are explained in plain English (56 recorded MiKTeX cases with 29 one-click fixes; 52 TeX Live cases with 27 one-click fixes). Fixes can be previewed first: a typo correction such as `\textbff` to `\textbf`, the missing package, an escaped `&`, a matching `\end{...}`, a resolved `\includegraphics` path, or a unit for `width=0.5`. Each one is a test case compiled with real TeX; [docs/ERROR_COVERAGE.md](docs/ERROR_COVERAGE.md) lists them. Errors outside that list show the raw TeX message with a generic hint.
 - **Document outline:** a section tree in the sidebar. Click a heading to jump to it, or drag a section to move it and everything under it.
 - **SyncTeX:** `Ctrl + Alt + J` jumps from the cursor to the matching place in the PDF, and double-clicking the PDF jumps back to the source.
 - **Citations and references:** autocomplete for `\cite`, `\ref`, `\eqref` and `\includegraphics`, and an Insert Citation dialog that lists the project's bibliography. Its Look Up tab takes a DOI, an arXiv ID, a link to either, or a paper title, writes the BibTeX entry, picks a citation key and inserts the `\cite`. A paper already in the bibliography is cited, not added twice.
@@ -160,12 +165,14 @@ Projects are stored and compiled on your machine. Oberleaf makes these network r
 | :--- | :--- | :--- |
 | Every launch | UI fonts | Google Fonts (`fonts.googleapis.com`) |
 | Shortly after launch | Check for a newer version (`git fetch` of `main`; an update is only offered, and only applied, as a fast-forward that cannot discard local commits or edits) | GitHub (`github.com`) |
+| On crashes, unexplained errors, or explained compile mistakes (**on by default, opt-out**) | Anonymous error signature, undefined command name (e.g. `\beign`), fix type, Oberleaf/Windows/TeX versions, random install ID. Never document text, file or project names, usernames, or IPs (`$geoip_disable: true`, IP discarding enabled). Toggle off from the first-run notice or `Ctrl + K`. See [docs/ERROR_REPORTING.md](docs/ERROR_REPORTING.md). | PostHog (`us.i.posthog.com`) |
+| Only when you press Send report or Report it | User-submitted bug report or diagnosis feedback (previewed before sending; main `.tex` file only if you check the box) | PostHog (`us.i.posthog.com`) |
 | First compile that needs a missing package (MiKTeX) | Package download | MiKTeX package repositories |
 | Only when you press Look Up in the citation dialog | The DOI, arXiv ID or title you typed | `doi.org`, `export.arxiv.org` or `api.crossref.org` |
 | Only when you start collaboration | Peer discovery; edits then travel peer-to-peer | Public y-webrtc signaling servers |
 | Only when you start a share tunnel | Expose the local app at a public URL | Cloudflare (`cloudflared`) |
 
-No document content is sent anywhere unless you start collaboration or a share tunnel. A citation lookup sends only the text typed into the lookup box.
+No document content is sent anywhere unless you explicitly tick "Include my document's main file" in a problem report, start collaboration, or open a share tunnel. A citation lookup sends only the text typed into the lookup box.
 
 ---
 
